@@ -1494,7 +1494,7 @@
     "host": "smtp.gmail.com",
     "replyTo": "",
     "from": "no-reply@openconceptlab.org",
-    "fromDisplayName": "",
+    "fromDisplayName": "OCL Team",
     "user": "no-reply@openconceptlab.org"
   },
   "loginTheme": "v3",
