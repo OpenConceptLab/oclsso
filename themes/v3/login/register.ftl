@@ -89,6 +89,12 @@
                     <#if messagesPerField.existsError('email')>
                         <span id="input-error-email" class="${properties.kcInputErrorMessageClass!}" aria-live="polite">
                             ${kcSanitize(messagesPerField.get('email'))?no_esc}
+                            <#-- Keycloak can't say which message a field has, so match its text: an existing account gets ways in. -->
+                            <#if messagesPerField.get('email')?contains(msg("emailExistsMessage"))>
+                                <span id="kc-email-exists-actions">
+                                    <a href="${url.loginUrl}">${msg("emailExistsSignIn")}</a><#if realm.resetPasswordAllowed> &middot; <a href="${url.loginResetCredentialsUrl}">${msg("emailExistsResetPassword")}</a></#if>
+                                </span>
+                            </#if>
                         </span>
                     </#if>
                 </div>
