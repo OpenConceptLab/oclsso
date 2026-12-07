@@ -110,6 +110,7 @@ a#kc-current-locale-link::after {
 #kc-page-title {
     margin-top: 24px;
     text-align: left;
+    overflow-wrap: anywhere;
 }
 
 a, a:hover {
