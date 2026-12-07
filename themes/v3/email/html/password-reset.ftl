@@ -5,7 +5,7 @@
       ${kcSanitize(msg("passwordResetBodyHtml", link, linkExpiration, realmName, linkExpirationFormatter(linkExpiration), user.email))?no_esc}
       </div>
     <div style="color:#B7B8BE;margin-top:16px;text-align:center;">
-      © 2024 Open Concept Lab
+      © ${.now?string("yyyy")} Open Concept Lab
     </div>
     </div>
   </body>
