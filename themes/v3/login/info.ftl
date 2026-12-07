@@ -2,7 +2,7 @@
 <#-- The app's home URL with "#/signin": every OCL web app starts sign-in from that route -->
 <#assign appBaseUrl = ((client.baseUrl)!'')?keep_before("#")?remove_ending("/")>
 <#assign signInUrl = (appBaseUrl?has_content && !appBaseUrl?contains("/realms/"))?then(appBaseUrl + "/#/signin", "")>
-<#-- Keycloak asks for a click when a verification link opens in a browser without the sign-up session -->
+<#-- A verification link opened without the sign-up session needs a person to confirm; show a clear button, never auto-follow -->
 <#assign confirmEmailPrefix = msg("confirmEmailAddressVerification", "@@email@@")?keep_before("@@email@@")>
 <#assign isConfirmEmail = actionUri?has_content && !(requiredActions??) && message?? && confirmEmailPrefix?has_content && message.summary?starts_with(confirmEmailPrefix)>
 <@layout.registrationLayout displayMessage=false; section>
@@ -24,11 +24,12 @@
         <#else>
             <#if pageRedirectUri?has_content>
                 <p><a href="${pageRedirectUri}">${kcSanitize(msg("backToApplication"))?no_esc}</a></p>
+            <#elseif isConfirmEmail>
+                <div id="kc-form-buttons" class="${properties.kcFormGroupClass!}">
+                    <a id="kc-info-verify-email" href="${actionUri}" class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}">${msg("verifyEmailButton")}</a>
+                </div>
             <#elseif actionUri?has_content>
-                <p><a id="kc-info-proceed" href="${actionUri}">${kcSanitize(msg("proceedWithAction"))?no_esc}</a></p>
-                <#if isConfirmEmail>
-                    <script type="text/javascript">window.location.replace(document.getElementById("kc-info-proceed").href);</script>
-                </#if>
+                <p><a href="${actionUri}">${kcSanitize(msg("proceedWithAction"))?no_esc}</a></p>
             <#elseif (client.baseUrl)?has_content>
                 <p><a href="${client.baseUrl}">${kcSanitize(msg("backToApplication"))?no_esc}</a></p>
             </#if>
