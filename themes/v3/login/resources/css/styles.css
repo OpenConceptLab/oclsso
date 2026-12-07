@@ -164,3 +164,7 @@ span.no-account-text {
 #kc-register-terms a {
     font-size: inherit;
 }
+#kc-email-exists-actions {
+    display: block;
+    margin-top: 4px;
+}
