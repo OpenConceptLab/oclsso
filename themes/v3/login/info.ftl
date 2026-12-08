@@ -6,11 +6,18 @@
 <#-- A verification link opened without the sign-up session needs a person to confirm; show a clear button, never auto-follow -->
 <#assign confirmEmailPrefix = msg("confirmEmailAddressVerification", "@@email@@")?keep_before("@@email@@")>
 <#assign isConfirmEmail = actionUri?has_content && !(requiredActions??) && message?? && confirmEmailPrefix?has_content && message.summary?starts_with(confirmEmailPrefix)>
+<#-- These pages' sentence already says what happened, so the heading is a short title instead of a repeat -->
+<#assign isEmailVerified = message?? && msg("emailVerifiedMessage")?has_content && message.summary?starts_with(msg("emailVerifiedMessage"))>
+<#assign isAccountUpdated = message?? && msg("accountUpdatedMessage")?has_content && message.summary?starts_with(msg("accountUpdatedMessage"))>
 <@layout.registrationLayout displayMessage=false; section>
     <#if section = "header">
         <#-- A short heading: the body already names the address -->
         <#if isConfirmEmail>
         ${msg("emailVerifyTitle")}
+        <#elseif isEmailVerified>
+        ${msg("emailVerifiedTitle")}
+        <#elseif isAccountUpdated>
+        ${msg("passwordChangedTitle")}
         <#elseif messageHeader??>
         ${messageHeader}
         <#else>
