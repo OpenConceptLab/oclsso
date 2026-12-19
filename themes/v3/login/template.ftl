@@ -115,10 +115,13 @@
                 </div>
             </#if>
         </#if>
-        <div class='env-container'>
-          <span id='env-icon' class="${properties.kcFeedbackErrorIcon!}"></span>
-          <span id='env-text'>Environment: ${realm.displayName}</span>
-        </div>
+        <#-- "ocl" is the production realm; staging, QA and dev have their own and keep the notice -->
+        <#if realm.name != "ocl">
+          <div class='env-container'>
+            <span id='env-icon' class="${properties.kcFeedbackErrorIcon!}"></span>
+            <span id='env-text'>Environment: ${realm.displayName}</span>
+          </div>
+        </#if>
       </header>
       <div id="kc-content">
         <div id="kc-content-wrapper">
